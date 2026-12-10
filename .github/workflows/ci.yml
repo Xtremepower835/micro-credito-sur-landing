@@ -33,7 +33,7 @@ jobs:
         run: docker build --build-arg APP_VERSION=${{ github.sha }} -t landing:ci .
 
       - name: Escaneo de imagen (opcional)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.33.1
         with:
           image-ref: landing:ci
           severity: CRITICAL
