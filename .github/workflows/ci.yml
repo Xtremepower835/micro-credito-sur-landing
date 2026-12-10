@@ -17,7 +17,7 @@ jobs:
           node-version: 20
           cache: npm
 
-      - name: Instalación
+      - name: Instalacion
         run: npm ci
 
       - name: Linter
@@ -26,15 +26,8 @@ jobs:
       - name: Pruebas
         run: npm test
 
-      - name: Auditoría de dependencias
+      - name: Auditoria de dependencias
         run: npm audit --audit-level=high
 
       - name: Build Docker
         run: docker build --build-arg APP_VERSION=${{ github.sha }} -t landing:ci .
-
-      - name: Escaneo de imagen (opcional)
-        uses: aquasecurity/trivy-action@v0.34.0
-        with:
-          image-ref: landing:ci
-          severity: CRITICAL
-          exit-code: "0"

@@ -1,19 +1,14 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
-export function build({ version = "dev", srcDir = "src", outDir = "dist" } = {}) {
-  rmSync(outDir, { recursive: true, force: true });
-  mkdirSync(outDir, { recursive: true });
-  cpSync(srcDir, outDir, { recursive: true });
-  const indexPath = join(outDir, "index.html");
-  const html = readFileSync(indexPath, "utf8").replaceAll("__APP_VERSION__", version);
-  writeFileSync(indexPath, html);
-  return indexPath;
-}
-
-if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
-  const version = process.env.APP_VERSION || "dev";
-  build({ version });
-  console.log(`Build listo. Versión: ${version}`);
-}
+const version = process.env.VITE_APP_VERSION || process.env.APP_VERSION || "dev";
+rmSync("dist", { recursive: true, force: true });
+mkdirSync("dist", { recursive: true });
+cpSync("public", "dist", { recursive: true });
+const srcIndex = readFileSync("index.html", "utf8");
+const outIndex = srcIndex
+  .replace('</head>', `  <script>window.__APP_VERSION__ = ${JSON.stringify(version)};</script>\n</head>`)
+  .replace('<span id="version">Versión: dev</span>', `<span id="version">Versión: ${version}</span>`);
+writeFileSync(join("dist", "index.html"), outIndex);
+cpSync("src", "dist/src", { recursive: true });
+console.log(`Build listo. Version: ${version}`);
