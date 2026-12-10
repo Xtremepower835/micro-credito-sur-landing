@@ -3,9 +3,10 @@ FROM node:20.18.1-alpine3.20 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
-COPY index.html vite.config.js ./
+COPY index.html ./
 COPY public ./public
 COPY src ./src
+COPY scripts ./scripts
 ARG APP_VERSION=dev
 ENV VITE_APP_VERSION=${APP_VERSION}
 RUN npm run build
