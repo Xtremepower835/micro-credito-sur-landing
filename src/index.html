@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Micro Crédito Sur · Préstamos pequeños desde tu celular</title>
+  <meta name="description" content="Micro Crédito Sur: préstamos pequeños por app, con pagos seguros y alta disponibilidad en AWS.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Fintech de préstamos pequeños · Chile</p>
+    <h1>Micro Crédito Sur</h1>
+    <p class="lead">Pide, consulta y paga tu crédito desde la app, con tus datos protegidos y un servicio que no se cae a fin de mes.</p>
+    <a class="btn" href="#contacto">Hablemos</a>
+    <a class="btn ghost" href="arquitectura.html">Ver cómo funciona por dentro</a>
+  </header>
+
+  <main>
+    <section id="cifras" aria-label="Cifras clave">
+      <ul class="stats">
+        <li><strong>50.000</strong><span>clientes registrados</span></li>
+        <li><strong>99,95 %</strong><span>disponibilidad objetivo del núcleo de pagos</span></li>
+        <li><strong>≤ 15 min</strong><span>de recuperación si cae una zona</span></li>
+        <li><strong>3 zonas</strong><span>de disponibilidad en la región AWS de Chile</span></li>
+      </ul>
+    </section>
+
+    <section id="propuesta">
+      <h2>Propuesta de valor</h2>
+      <p>Préstamos pequeños, simples y rápidos, pensados para personas que necesitan resolver hoy. Cada pago queda confirmado y auditado una sola vez, incluso en los días de mayor demanda: los últimos tres días del mes escalamos nuestra infraestructura antes de que llegue el peak.</p>
+    </section>
+
+    <section id="servicios">
+      <h2>Servicios</h2>
+      <ul class="cards">
+        <li><h3>Solicitud de crédito</h3><p>Inicia sesión con verificación en dos pasos (MFA) y solicita tu préstamo desde la app.</p></li>
+        <li><h3>Pago de cuotas</h3><p>Paga con un identificador único por operación: nunca se cobra dos veces y recibes tu comprobante al instante.</p></li>
+        <li><h3>Avisos y recordatorios</h3><p>Correos de confirmación y de vencimiento, enviados sin retrasar tu pago.</p></li>
+        <li><h3>Documentos seguros</h3><p>Sube tu cédula y otros documentos; se guardan cifrados, con versiones y copia en otra región.</p></li>
+      </ul>
+    </section>
+
+    <section id="seguridad">
+      <h2>Seguridad y cumplimiento</h2>
+      <ul class="list">
+        <li>Datos personales y financieros cifrados en tránsito (TLS) y en reposo (KMS).</li>
+        <li>Aplicación y base de datos sin IP pública, con roles de acceso mínimos.</li>
+        <li>Registro de auditoría de cada operación.</li>
+        <li>Diseñado para cumplir la Ley 21.719 de protección de datos personales, con la normativa CMF como referencia.</li>
+      </ul>
+    </section>
+
+    <section id="arquitectura">
+      <h2>Arquitectura en AWS</h2>
+      <p>Monolito modular en contenedores (Fargate) con Aurora PostgreSQL en tres zonas de disponibilidad de la nueva región AWS Sudamérica (Chile), balanceador con WAF, Cognito para el inicio de sesión, SQS y Lambda para avisos y S3 con respaldo en otra región. Nuestra estimación actualizada es de unos USD 1.538 al mes, cerca del 38 % del presupuesto de USD 4.000.</p>
+      <p><a href="arquitectura.html">Mira el recorrido animado de una solicitud →</a></p>
+    </section>
+
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <p>Correo: <a href="mailto:contacto@microcreditosur.example">contacto@microcreditosur.example</a></p>
+      <p>Teléfono: +56 2 0000 0000 · Santiago, Chile</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Micro Crédito Sur · Proyecto académico INFO8002 · UTEM</span>
+    <span id="version">Versión: __APP_VERSION__</span>
+  </footer>
+</body>
+</html>
