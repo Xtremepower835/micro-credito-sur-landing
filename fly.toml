@@ -1,6 +1,6 @@
 # Cambia el nombre por uno único (fly apps create <nombre>)
 app = "mcsur-landing-g7"
-primary_region = "scl"
+primary_region = "gru"
 
 [build]
   dockerfile = "Dockerfile"
