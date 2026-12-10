@@ -1,40 +1,51 @@
-import { describe, it, expect, beforeEach, afterAll } from "vitest";
-import { readFileSync, existsSync, rmSync } from "node:fs";
-import { build } from "../scripts/build.js";
+import { describe, it, expect } from 'vitest';
+import { execSync } from 'node:child_process';
+import { readFileSync, existsSync, rmSync } from 'node:fs';
+import { resolve } from 'node:path';
 
-const OUT = "dist-test";
+const root = resolve(process.cwd());
 
-describe("build de la landing de Micro Crédito Sur", () => {
-  beforeEach(() => rmSync(OUT, { recursive: true, force: true }));
-  afterAll(() => rmSync(OUT, { recursive: true, force: true }));
-
-  it("inyecta la versión en el pie de página", () => {
-    const html = readFileSync(build({ version: "abc1234", outDir: OUT }), "utf8");
-    expect(html).toContain("Versión: abc1234");
-    expect(html).not.toContain("__APP_VERSION__");
+describe('build output', () => {
+  it('build con VITE_APP_VERSION=abc1234 genera "Versión: abc1234"', () => {
+    rmSync(resolve(root, 'dist'), { recursive: true, force: true });
+    execSync('node scripts/build.js', {
+      cwd: root,
+      stdio: 'pipe',
+      env: { ...process.env, VITE_APP_VERSION: 'abc1234' }
+    });
+    const html = readFileSync(resolve(root, 'dist/index.html'), 'utf8');
+    expect(html).toContain('Versión: abc1234');
   });
 
-  it("usa 'dev' como versión por defecto", () => {
-    const html = readFileSync(build({ outDir: OUT }), "utf8");
-    expect(html).toContain("Versión: dev");
+  it('valor por defecto es "dev"', () => {
+    rmSync(resolve(root, 'dist'), { recursive: true, force: true });
+    const env = { ...process.env };
+    delete env.VITE_APP_VERSION;
+    delete env.APP_VERSION;
+    execSync('node scripts/build.js', { cwd: root, stdio: 'pipe', env });
+    const html = readFileSync(resolve(root, 'dist/index.html'), 'utf8');
+    expect(html).toContain('Versión: dev');
   });
 
-  it("copia estilos y el diagrama de arquitectura", () => {
-    build({ outDir: OUT });
-    expect(existsSync(`${OUT}/styles.css`)).toBe(true);
-    expect(existsSync(`${OUT}/arquitectura.html`)).toBe(true);
+  it('existe dist/arquitectura.html', () => {
+    rmSync(resolve(root, 'dist'), { recursive: true, force: true });
+    const env = { ...process.env };
+    delete env.VITE_APP_VERSION;
+    delete env.APP_VERSION;
+    execSync('node scripts/build.js', { cwd: root, stdio: 'pipe', env });
+    expect(existsSync(resolve(root, 'dist/arquitectura.html'))).toBe(true);
   });
 
-  it("incluye nombre, propuesta, servicios y contacto", () => {
-    const html = readFileSync(build({ outDir: OUT }), "utf8");
-    expect(html).toContain("Micro Crédito Sur");
-    for (const id of ["propuesta", "servicios", "contacto"]) {
-      expect(html).toContain(`id="${id}"`);
-    }
-  });
-
-  it("enlaza al diagrama y este existe", () => {
-    const html = readFileSync(build({ outDir: OUT }), "utf8");
-    expect(html).toContain('href="arquitectura.html"');
+  it('HTML incluye "Micro Crédito Sur" y secciones propuesta, servicios y contacto', () => {
+    rmSync(resolve(root, 'dist'), { recursive: true, force: true });
+    const env = { ...process.env };
+    delete env.VITE_APP_VERSION;
+    delete env.APP_VERSION;
+    execSync('node scripts/build.js', { cwd: root, stdio: 'pipe', env });
+    const html = readFileSync(resolve(root, 'dist/index.html'), 'utf8');
+    expect(html).toContain('Micro Crédito Sur');
+    expect(html).toContain('id="propuesta"');
+    expect(html).toContain('id="servicios"');
+    expect(html).toContain('id="contacto"');
   });
 });

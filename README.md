@@ -78,3 +78,5 @@ Migrar el contenedor a Fargate en la región de Chile cuando esté disponible de
 ## Uso de IA
 
 Se usó IA (Claude, de Anthropic) como apoyo para generar la estructura inicial del proyecto, el Dockerfile y los workflows, y para organizar el texto. El equipo revisó y probó el resultado y puede explicar cada parte del pipeline y del Dockerfile. Las cifras de costos salen de AWS Pricing Calculator.
+
+<!-- deploy: mcsur-landing-g7 scl -->

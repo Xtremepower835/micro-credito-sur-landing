@@ -1,12 +1,15 @@
 # ---- Etapa 1: build ----
-FROM node:20-alpine AS build
+FROM node:20.18.1-alpine3.20 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
-COPY scripts ./scripts
+COPY index.html ./
+COPY public ./public
 COPY src ./src
+COPY scripts ./scripts
 ARG APP_VERSION=dev
-RUN APP_VERSION=${APP_VERSION} node scripts/build.js
+ENV VITE_APP_VERSION=${APP_VERSION}
+RUN npm run build
 
 # ---- Etapa 2: runtime (liviano, no root) ----
 FROM nginxinc/nginx-unprivileged:1.27-alpine

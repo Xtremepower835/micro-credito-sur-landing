@@ -3,13 +3,14 @@ name: Deploy
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: deploy
   cancel-in-progress: false
 
 env:
-  PROD_URL: https://mcsur-landing-g7.fly.dev   # <- cambia por tu URL
+  PROD_URL: https://mcsur-landing-g7.fly.dev
 
 jobs:
   deploy:
@@ -20,20 +21,31 @@ jobs:
 
       - uses: superfly/flyctl-actions/setup-flyctl@master
 
-      - name: Despliegue a producción
+      - name: Validar FLY_API_TOKEN
         run: |
-          flyctl deploy --remote-only \
-            --build-arg APP_VERSION=${GITHUB_SHA::7}
+          if [ -z "${FLY_API_TOKEN}" ]; then
+            echo "FLY_API_TOKEN no esta definido o esta vacio. Configuralo en GitHub Secrets." >&2
+            exit 1
+          fi
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
 
-      - name: Verificación
+      - name: Despliegue a produccion
+        run: |
+          flyctl deploy --remote-only --build-arg APP_VERSION=${GITHUB_SHA::7}
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+      - name: Verificacion
         run: |
           EXPECTED="Versión: ${GITHUB_SHA::7}"
           for i in $(seq 1 12); do
             if curl -fsS "$PROD_URL" | grep -q "$EXPECTED"; then
-              echo "OK: producción sirve $EXPECTED"; exit 0
+              echo "OK: produccion sirve $EXPECTED"
+              exit 0
             fi
-            echo "Esperando despliegue ($i/12)..."; sleep 5
+            echo "Esperando despliegue ($i/12)..."
+            sleep 5
           done
-          echo "La URL no muestra la versión esperada"; exit 1
+          echo "La URL no muestra la version esperada"
+          exit 1
